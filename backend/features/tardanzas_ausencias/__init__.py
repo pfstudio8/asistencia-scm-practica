@@ -1,2 +1,1 @@
-"""Vertical Slice: Registro de Tardanzas, Ausencias y Revisión de Justificaciones."""
-
+"""Vertical Slice: Tardanzas, Ausencias y Revisión de Justificaciones."""

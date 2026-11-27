@@ -1,13 +1,15 @@
 /**
- * Gestión de Autenticación (Login, Register), persistencia en localStorage ('username')
- * y animaciones de loaders (~0.7s) al iniciar sesión y al salir.
+ * Gestión de Autenticación Multiusuario (Login, Register, Logout, Token Bearer),
+ * persistencia en localStorage ('username', 'sica_user_profile', 'sica_auth_token')
+ * y animaciones de loaders (~0.7s).
  */
 
-import { api } from "./api.js";
+import { api, getStoredToken } from "./api.js";
 import { notify, runSessionLoader } from "./motion-engine.js";
 
 const USERNAME_STORAGE_KEY = "username";
 const PROFILE_STORAGE_KEY = "sica_user_profile";
+const TOKEN_STORAGE_KEY = "sica_auth_token";
 
 export function getStoredUsername() {
   return localStorage.getItem(USERNAME_STORAGE_KEY);
@@ -22,14 +24,18 @@ export function getStoredProfile() {
   }
 }
 
-function saveSession(usuario) {
+function saveSession(usuario, accessToken) {
   localStorage.setItem(USERNAME_STORAGE_KEY, usuario.username);
   localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(usuario));
+  if (accessToken) {
+    localStorage.setItem(TOKEN_STORAGE_KEY, accessToken);
+  }
 }
 
 function clearSession() {
   localStorage.removeItem(USERNAME_STORAGE_KEY);
   localStorage.removeItem(PROFILE_STORAGE_KEY);
+  localStorage.removeItem(TOKEN_STORAGE_KEY);
 }
 
 export function renderWelcomeAndSessionUI() {
@@ -46,7 +52,8 @@ export function renderWelcomeAndSessionUI() {
 
   if (welcomeUsernameEl) welcomeUsernameEl.textContent = username;
   if (welcomeSubtextEl) {
-    welcomeSubtextEl.textContent = `${nombreCompleto} (${rol}) · Sesión activa vinculada en localStorage ['username' = '${username}'].`;
+    welcomeSubtextEl.textContent =
+      `${nombreCompleto} (${rol}) · Sesión multiusuario activa autenticada con token Bearer.`;
   }
   if (sidebarUsernameEl) sidebarUsernameEl.textContent = username;
   if (sidebarRoleEl) sidebarRoleEl.textContent = rol;
@@ -62,7 +69,6 @@ export function initAuthFlow({ onAuthenticated, onLoggedOut }) {
   const tabRegister = document.getElementById("tab-register");
   const loginForm = document.getElementById("login-form");
   const registerForm = document.getElementById("register-form");
-  const btnFillDemo = document.getElementById("btn-fill-demo");
   const btnLogout = document.getElementById("btn-logout");
 
   const switchAuthTab = (mode) => {
@@ -78,19 +84,24 @@ export function initAuthFlow({ onAuthenticated, onLoggedOut }) {
   tabLogin?.addEventListener("click", () => switchAuthTab("login"));
   tabRegister?.addEventListener("click", () => switchAuthTab("register"));
 
-  btnFillDemo?.addEventListener("click", () => {
-    switchAuthTab("login");
-    document.getElementById("login-username").value = "docente.scm";
-    document.getElementById("login-password").value = "admin123";
-    notify({
-      type: "info",
-      title: "Credenciales Demo Cargadas",
-      message: "Presioná 'Ingresar al Sistema' para iniciar sesión con docente.scm.",
-      duration: 2800,
+  // Botones rápidos de cuentas demo multiusuario
+  document.querySelectorAll("[data-demo-user]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      switchAuthTab("login");
+      const user = btn.dataset.demoUser;
+      const pass = btn.dataset.demoPass;
+      document.getElementById("login-username").value = user;
+      document.getElementById("login-password").value = pass;
+      notify({
+        type: "info",
+        title: "Cuenta Demo Seleccionada",
+        message: `Presioná 'Ingresar al Sistema' para entrar como ${user}.`,
+        duration: 2600,
+      });
     });
   });
 
-  // LOGIN SUBMIT -> Loader ~0.7s -> Guarda username en localStorage -> Muestra Dashboard + Bienvenida
+  // LOGIN SUBMIT -> Token Bearer -> Loader ~0.7s -> Dashboard
   loginForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const usernameInput = document.getElementById("login-username").value.trim();
@@ -102,11 +113,11 @@ export function initAuthFlow({ onAuthenticated, onLoggedOut }) {
         password: passwordInput,
       });
 
-      saveSession(res.usuario);
+      saveSession(res.usuario, res.access_token);
 
       await runSessionLoader({
         title: `¡Hola, ${res.usuario.username}! Iniciando sesión...`,
-        subtitle: "Cargando métricas institucionales y padrón de alumnos",
+        subtitle: `Perfil ${res.usuario.rol} · Sincronizando panel multiusuario`,
         barColor: "#10B981",
         durationMs: 700,
       });
@@ -119,7 +130,7 @@ export function initAuthFlow({ onAuthenticated, onLoggedOut }) {
       notify({
         type: "success",
         title: `¡Bienvenido/a, ${res.usuario.username}!`,
-        message: "Sesión iniciada correctamente. Panel de asistencia listo.",
+        message: `Sesión iniciada como ${res.usuario.rol}.`,
       });
 
       await onAuthenticated();
@@ -132,7 +143,7 @@ export function initAuthFlow({ onAuthenticated, onLoggedOut }) {
     }
   });
 
-  // REGISTER SUBMIT -> Crea usuario -> Loader ~0.7s -> Guarda username en localStorage -> Dashboard
+  // REGISTER SUBMIT -> Crea usuario + token -> Loader ~0.7s -> Dashboard
   registerForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const payload = {
@@ -145,11 +156,11 @@ export function initAuthFlow({ onAuthenticated, onLoggedOut }) {
 
     try {
       const res = await api.register(payload);
-      saveSession(res.usuario);
+      saveSession(res.usuario, res.access_token);
 
       await runSessionLoader({
         title: `Configurando cuenta de ${res.usuario.username}...`,
-        subtitle: "Registrando perfil docente e iniciando sesión",
+        subtitle: "Registrando perfil multiusuario e iniciando sesión",
         barColor: "#0284C7",
         durationMs: 700,
       });
@@ -163,7 +174,7 @@ export function initAuthFlow({ onAuthenticated, onLoggedOut }) {
       notify({
         type: "success",
         title: `¡Cuenta creada! Bienvenido/a, ${res.usuario.username}`,
-        message: "Tu usuario fue guardado en localStorage y en la base institucional.",
+        message: "Tu usuario y sesión Bearer quedaron activos en la base institucional.",
       });
 
       await onAuthenticated();
@@ -176,13 +187,20 @@ export function initAuthFlow({ onAuthenticated, onLoggedOut }) {
     }
   });
 
-  // LOGOUT -> Loader ~0.7s -> Limpia localStorage -> Regresa a Login
+  // LOGOUT -> Revoca token en backend -> Loader ~0.7s -> Limpia localStorage
   btnLogout?.addEventListener("click", async () => {
     const previousUser = getStoredUsername() || "usuario";
+    if (getStoredToken()) {
+      try {
+        await api.logout();
+      } catch (_err) {
+        // Si el token ya expiró, continuamos cerrando localmente
+      }
+    }
 
     await runSessionLoader({
       title: "Cerrando sesión institucional...",
-      subtitle: `Resguardando registros de ${previousUser}`,
+      subtitle: `Revocando token activo de ${previousUser}`,
       barColor: "#F59E0B",
       durationMs: 700,
     });
@@ -194,19 +212,29 @@ export function initAuthFlow({ onAuthenticated, onLoggedOut }) {
     notify({
       type: "info",
       title: "Sesión Finalizada",
-      message: `Hasta pronto, ${previousUser}. Se cerró tu sesión de forma segura.`,
+      message: `Hasta pronto, ${previousUser}. Se revocó tu sesión de forma segura.`,
     });
 
     if (onLoggedOut) onLoggedOut();
   });
 
-  // Restauración automática si ya existe `username` en localStorage
+  // Restauración automática validando el token multiusuario si existe
+  const existingToken = getStoredToken();
   const existingUsername = getStoredUsername();
-  if (existingUsername) {
-    authScreen.classList.add("hidden");
-    appShell.classList.remove("hidden");
-    renderWelcomeAndSessionUI();
-    onAuthenticated();
+  if (existingToken) {
+    api
+      .me()
+      .then((usuario) => {
+        saveSession(usuario, existingToken);
+        authScreen.classList.add("hidden");
+        appShell.classList.remove("hidden");
+        renderWelcomeAndSessionUI();
+        onAuthenticated();
+      })
+      .catch(() => {
+        clearSession();
+      });
+  } else if (existingUsername) {
+    clearSession();
   }
 }
-

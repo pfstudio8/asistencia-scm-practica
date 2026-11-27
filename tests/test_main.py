@@ -1,33 +1,49 @@
-from main import registrar_asistencia, obtener_reporte_estadistico
+"""Pruebas unitarias de compatibilidad del módulo main.py (v2.1.0)."""
 
-# Test 1: Registro exitoso con DNI válido (>= 7 dígitos numéricos)
+from main import obtener_reporte_estadistico, registrar_asistencia
+
+
 def test_registrar_asistencia_dni_valido():
-    resultado = registrar_asistencia({"dni": "40123456", "materia": "Programación III"})
+    """Registro exitoso con DNI válido (>= 7 dígitos numéricos)."""
+    resultado = registrar_asistencia(
+        {"dni": "40123456", "materia": "Programación III"}
+    )
     assert resultado is True
 
-# Test 2: Registro exitoso con DNI que contiene espacios en blanco (.strip())
+
 def test_registrar_asistencia_dni_con_espacios():
-    resultado = registrar_asistencia({"dni": "  40123456  ", "materia": "Programación III"})
+    """Registro exitoso con DNI que contiene espacios laterales."""
+    resultado = registrar_asistencia(
+        {"dni": "  40123456  ", "materia": "Programación III"}
+    )
     assert resultado is True
 
-# Test 3: Rechazo por DNI con longitud menor a 7 dígitos
+
 def test_registrar_asistencia_dni_corto():
-    resultado = registrar_asistencia({"dni": "12345", "materia": "Programación III"})
+    """Rechazo por DNI con longitud menor a 7 dígitos."""
+    resultado = registrar_asistencia(
+        {"dni": "12345", "materia": "Programación III"}
+    )
     assert resultado is False
 
-# Test 4: Rechazo por DNI con caracteres no numéricos
+
 def test_registrar_asistencia_dni_no_numerico():
-    resultado = registrar_asistencia({"dni": "40A23456", "materia": "Programación III"})
+    """Rechazo por DNI con caracteres no numéricos."""
+    resultado = registrar_asistencia(
+        {"dni": "40A23456", "materia": "Programación III"}
+    )
     assert resultado is False
 
-# Test 5: Rechazo si el campo DNI no existe, está vacío o no es un string
+
 def test_registrar_asistencia_dni_invalido_o_vacio():
+    """Rechazo si el DNI falta, está vacío o no es cadena de texto."""
     assert registrar_asistencia({"materia": "Programación III"}) is False
     assert registrar_asistencia({"dni": ""}) is False
     assert registrar_asistencia({"dni": 12345678}) is False
 
-# Test 6: Verificación de estructura y tipos del reporte estadístico
+
 def test_obtener_reporte_estadistico():
+    """Verificación de estructura y tipos del reporte estadístico."""
     reporte = obtener_reporte_estadistico()
     assert "total_asistencias" in reporte
     assert "detalle" in reporte

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informe Técnico · SICA v4.0.0</title>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --slate: #1E293B;
+      --blue: #2563EB;
+      --sky: #0284C7;
+      --green: #10B981;
+      --green-dark: #059669;
+      --amber: #F59E0B;
+      --red: #EF4444;
+      --bg: #F8FAFC;
+      --soft: #EFF4FF;
+      --border: #CBD5E1;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.55;
+      padding: 32px 20px 64px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 34px 38px;
+      border-bottom: 6px solid var(--blue);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 1.9rem; margin-bottom: 6px; }
+    .hero p { color: #DBEAFE; font-size: 0.96rem; max-width: 680px; }
+    .hero-meta {
+      background: var(--slate);
+      border: 1px solid var(--sky);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.86rem;
+      min-width: 240px;
+    }
+    .hero-meta div { margin-bottom: 4px; }
+    .hero-meta strong { color: #93C5FD; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .kpi-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-top: 6px solid var(--blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .kpi-card.green { border-top-color: var(--green); }
+    .kpi-card.amber { border-top-color: var(--amber); }
+    .kpi-card.red { border-top-color: var(--red); }
+    .kpi-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; color: var(--slate); }
+    .kpi-value { font-size: 2rem; font-weight: 800; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.84rem; color: var(--slate); }
+    .card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+    }
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--soft);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .feature-box {
+      background: var(--soft);
+      border-left: 5px solid var(--blue);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .feature-box.green { border-left-color: var(--green-dark); }
+    .feature-box.amber { border-left-color: var(--amber); }
+    .feature-box.red { border-left-color: var(--red); }
+    .feature-box h3 { font-size: 1rem; margin-bottom: 6px; }
+    .feature-box ul { padding-left: 18px; font-size: 0.9rem; }
+    .feature-box li { margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th {
+      background: var(--navy);
+      color: var(--white);
+      text-align: left;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 12px;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid #E2E8F0; font-size: 0.88rem; }
+    tbody tr:nth-child(even) td { background: var(--soft); }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .pill-pass { background: var(--green-dark); color: var(--white); }
+    .pill-blue { background: var(--blue); color: var(--white); }
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .step {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      border-top: 4px solid var(--green);
+    }
+    .step span { display: block; font-size: 0.72rem; color: #93C5FD; font-weight: 700; margin-bottom: 4px; }
+    .step strong { font-size: 0.9rem; }
+    .bar-row { margin-bottom: 12px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; }
+    .bar-track { height: 12px; background: var(--soft); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--green); }
+    .print-btn {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    @media (max-width: 860px) {
+      .kpi-grid, .grid-2, .pipeline-steps { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { padding: 0; background: #FFF; }
+      .print-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="badge">INFORME TÉCNICO DE SOFTWARE · VERSIÓN 4.0.0</span>
+        <h1>SICA · Sistema Institucional de Control de Asistencia</h1>
+        <p>
+          Documentación ejecutiva de la evolución multiusuario, gestión académica integral,
+          control reglamentario de límite de faltas, panel de informes por alumno y total,
+          suite de pruebas unitarias por módulo, auditoría PEP 8 y Pipeline CI en GitHub Actions.
+        </p>
+        <button class="print-btn" onclick="window.print()">Imprimir / Exportar a PDF</button>
+      </div>
+      <div class="hero-meta">
+        <div><strong>Repositorio:</strong> asistencia-scm-practica</div>
+        <div><strong>Arquitectura:</strong> FastAPI Vertical Slicing</div>
+        <div><strong>Base de datos:</strong> SQLite (WAL Mode)</div>
+        <div><strong>Fecha:</strong> 26/11/2026</div>
+        <div><strong>Estado CI:</strong> 38/38 Tests PASS · 0 PEP 8</div>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <div class="kpi-label">VERTICAL SLICES</div>
+        <div class="kpi-value">9</div>
+        <div class="kpi-sub">4 nuevos módulos académicos y de config.</div>
+      </article>
+      <article class="kpi-card green">
+        <div class="kpi-label">TESTS UNITARIOS</div>
+        <div class="kpi-value">38 / 38</div>
+        <div class="kpi-sub">100% aprobados en 13 archivos</div>
+      </article>
+      <article class="kpi-card amber">
+        <div class="kpi-label">CUMPLIMIENTO PEP 8</div>
+        <div class="kpi-value">100%</div>
+        <div class="kpi-sub">0 errores en 67 archivos Python (&le;79c)</div>
+      </article>
+      <article class="kpi-card red">
+        <div class="kpi-label">LÍMITE DE FALTAS</div>
+        <div class="kpi-value">Global + Curso</div>
+        <div class="kpi-sub">Alertas automáticas y condición LIBRE</div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>1. Alcance Funcional Implementado</h2>
+      <div class="grid-2">
+        <div class="feature-box">
+          <h3>Multiusuario y Control de Roles (RBAC)</h3>
+          <ul>
+            <li>Tokens Bearer en tabla <code>sesiones</code> para usuarios simultáneos.</li>
+            <li>Roles: Administrador, Coordinador, Docente Titular, Preceptor y Auxiliar.</li>
+            <li>Endpoints <code>/api/auth/me</code>, <code>/logout</code>, <code>/usuarios</code> y <code>PATCH /usuarios/{id}</code>.</li>
+            <li>Auditoría automática de <code>usuario_id</code> y <code>registrado_por</code> en cada registro.</li>
+          </ul>
+        </div>
+        <div class="feature-box green">
+          <h3>Gestión de Alumnos, Docentes, Cursos y Horarios</h3>
+          <ul>
+            <li>CRUD completo para <strong>Alumnos</strong>, <strong>Docentes</strong>, <strong>Cursos</strong> y <strong>Horarios</strong>.</li>
+            <li>Detección automática de conflictos horarios de aula y docente (<code>409 Conflict</code>).</li>
+            <li>Validación estricta de DNI, correos, días habilitados y rangos <code>HH:MM</code>.</li>
+            <li>Selectores dinámicos sincronizados en todo el frontend SPA.</li>
+          </ul>
+        </div>
+        <div class="feature-box red">
+          <h3>Límite de Faltas Reglamentario</h3>
+          <ul>
+            <li>Parámetros editables en <code>/api/configuracion/limite-faltas</code> y por curso.</li>
+            <li>Ausencia injustificada = 1.0 falta · Tardanza no justificada = 0.5 falta.</li>
+            <li>Alertas en tiempo real al acercarse (80%) o superar el límite (pasa a <strong>LIBRE</strong>).</li>
+          </ul>
+        </div>
+        <div class="feature-box amber">
+          <h3>Panel de Informes por Alumno y Total</h3>
+          <ul>
+            <li>Nuevo endpoint <code>GET /api/informes/total</code> con filtros combinables.</li>
+            <li>Resumen global, por curso, por materia y comparativo de todos los alumnos.</li>
+            <li>Exportación a CSV tanto del informe total como del informe individual.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Cobertura de Pruebas Unitarias por Módulo</h2>
+      <div class="bar-row">
+        <div class="bar-label"><span>Tasa de éxito global (pytest -v)</span><span>38 / 38 (100%)</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Archivo de Pruebas</th>
+            <th>Módulo Cubierto</th>
+            <th>Casos</th>
+            <th>Resultado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>tests/test_validators.py</code></td><td>Validadores compartidos (DNI, email, fecha, hora, día)</td><td>7</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td><code>tests/test_database.py</code></td><td>SQLite WAL, hashes PBKDF2, semillas y cálculo de faltas</td><td>5</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td><code>tests/test_auth.py</code></td><td>Sesiones simultáneas multiusuario, tokens y RBAC</td><td>3</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td><code>tests/test_alumnos.py</code></td><td>Alta, búsqueda, actualización y baja lógica de alumnos</td><td>2</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td><code>tests/test_docentes.py</code></td><td>CRUD de docentes y validaciones</td><td>2</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td><code>tests/test_cursos.py</code></td><td>Cursos, relación docente y límite de faltas por curso</td><td>2</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td><code>tests/test_horarios.py</code></td><td>Franjas horarias y bloqueo de choques aula/docente</td><td>1</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td><code>tests/test_configuracion.py</code></td><td>Configuración global de límite de faltas</td><td>1</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td><code>tests/test_registrar_asistencia.py</code></td><td>Marcación con auditoría multiusuario y salidas</td><td>2</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td><code>tests/test_tardanzas_ausencias.py</code></td><td>Alertas de límite de faltas y recálculo de justificaciones</td><td>1</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td><code>tests/test_informes.py</code></td><td>Panel de informe total filtrado e informe por alumno</td><td>2</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td><code>tests/test_api_slices.py</code></td><td>Integración completa de API REST y Frontend</td><td>4</td><td><span class="pill pill-pass">PASS</span></td></tr>
+          <tr><td><code>tests/test_main.py</code></td><td>Compatibilidad hacia atrás v2.1.0</td><td>6</td><td><span class="pill pill-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>3. Pipeline CI Automatizado (GitHub Actions)</h2>
+      <p>
+        El workflow <code>.github/workflows/python-ci.yml</code> se ejecuta automáticamente en cada
+        <code>git push</code> sobre cualquier rama y en Pull Requests, validando en matriz
+        <strong>Python 3.10 y 3.11</strong>:
+      </p>
+      <div class="pipeline-steps">
+        <div class="step"><span>PASO 1</span><strong>Checkout &amp; Python 3.10/3.11</strong></div>
+        <div class="step"><span>PASO 2</span><strong>Instalación + Cache pip</strong></div>
+        <div class="step"><span>PASO 3</span><strong>Auditoría PEP 8 (flake8)</strong></div>
+        <div class="step"><span>PASO 4</span><strong>Suite Pytest + JUnit XML</strong></div>
+        <div class="step"><span>PASO 5</span><strong>CLI Check &amp; Artefacto CI</strong></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

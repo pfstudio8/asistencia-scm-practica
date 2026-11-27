@@ -1,35 +1,68 @@
-name: Python CI Pipeline
+name: Python CI Pipeline - Unit Tests & PEP 8
 
-# 1. Definimos los eventos que disparan el pipeline 
+# Se dispara automáticamente en cada push a cualquier rama, en Pull Requests y manualmente
 on:
   push:
-    branches: [ "main", "master" ]
+    branches:
+      - "**"
   pull_request:
-    branches: [ "main", "master" ]
+    branches:
+      - "main"
+      - "master"
+      - "Refactor"
+  workflow_dispatch:
 
-# 2. Definimos los trabajos (jobs) que se van a ejecutar
 jobs:
-  build-and-test:
-    runs-on: ubuntu-latest  # Usamos un runner virtual con Linux
+  unit-tests-and-pep8:
+    name: Tests Unitarios y PEP 8 (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11"]
 
     steps:
-      # Paso 1: Descargar el código fuente del repositorio
       - name: Checkout del repositorio
         uses: actions/checkout@v4
 
-      # Paso 2: Configurar la versión de Python en el runner
-      - name: Configurar Python 3.10
+      - name: Configurar Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
 
-      # Paso 3: Instalar las dependencias del proyecto
-      - name: Instalar dependencias
+      - name: Instalar dependencias del proyecto y herramientas CI
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt pytest
+          pip install -r requirements.txt pytest flake8
 
-      # Paso 4: Ejecutar las pruebas unitarias con pytest en modo verbose
-      - name: Ejecutar tests con pytest
+      - name: Verificar estilo PEP 8 (flake8, máx. 79 caracteres)
         run: |
-          pytest -v
+          flake8 --max-line-length=79 --extend-ignore=W503,E203 --count --statistics main.py backend tests
+
+      - name: Ejecutar todos los tests unitarios con pytest
+        run: |
+          mkdir -p reports
+          pytest -v --tb=short --junitxml=reports/junit-py${{ matrix.python-version }}.xml
+
+      - name: Validar punto de entrada CLI (main.py --check)
+        env:
+          CI: "true"
+        run: |
+          python main.py --check
+
+      - name: Publicar resumen en GitHub Actions
+        if: always()
+        run: |
+          echo "## Resultados CI · Python ${{ matrix.python-version }}" >> $GITHUB_STEP_SUMMARY
+          echo "- Rama: \`${{ github.ref_name }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "- Commit: \`${{ github.sha }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "- Reporte JUnit generado en \`reports/junit-py${{ matrix.python-version }}.xml\`" >> $GITHUB_STEP_SUMMARY
+
+      - name: Adjuntar reporte XML de pruebas unitarias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-report-py${{ matrix.python-version }}
+          path: reports/junit-py${{ matrix.python-version }}.xml
+          retention-days: 14

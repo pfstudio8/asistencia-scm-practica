@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SICA · Sistema Institucional de Control de Asistencia</title>
-  <!-- Tipografías distintivas de alta legibilidad: Sora (encabezados), Plus Jakarta Sans (interfaz/tablas) y JetBrains Mono (DNI/horarios) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -14,10 +13,10 @@
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
-  <!-- CONTENEDOR DE NOTIFICACIONES SÓLIDAS (Framer Motion · Sin Glassmorphism · Sin Fades) -->
+  <!-- CONTENEDOR DE NOTIFICACIONES SÓLIDAS -->
   <div id="notification-stack" class="notification-stack" aria-live="polite" aria-atomic="false"></div>
 
-  <!-- LOADER DE TRANSICIÓN DE SESIÓN (~0.7s SÓLIDO AL INICIAR SESIÓN Y AL SALIR) -->
+  <!-- LOADER DE TRANSICIÓN DE SESIÓN -->
   <div id="session-loader" class="session-loader hidden" role="status" aria-live="assertive">
     <div class="loader-card">
       <div class="loader-emblem">
@@ -33,17 +32,17 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- PANTALLA DE AUTENTICACIÓN (LOGIN & REGISTER)                          -->
+  <!-- PANTALLA DE AUTENTICACIÓN MULTIUSUARIO (LOGIN & REGISTER)             -->
   <!-- ===================================================================== -->
   <main id="auth-screen" class="auth-screen">
     <section class="auth-brand-panel">
       <div class="brand-top">
-        <div class="brand-badge">SCM · VERSIÓN 3.0 · FASTAPI</div>
+        <div class="brand-badge">SCM · VERSIÓN 4.0 · MULTIUSUARIO</div>
         <div class="brand-logo-row">
           <div class="brand-mark">A✓</div>
           <div>
             <h1 class="brand-name">SICA Institucional</h1>
-            <p class="brand-tagline">Sistema Integral de Control de Asistencia Académica</p>
+            <p class="brand-tagline">Sistema Integral Multiusuario de Control de Asistencia</p>
           </div>
         </div>
       </div>
@@ -52,56 +51,56 @@
         <div class="highlight-item">
           <span class="highlight-dot dot-present"></span>
           <div>
-            <strong>Marcación Inmediata por DNI</strong>
-            <p>Registro validado de entrada, salida, presente, tardanzas y ausencias en tiempo real.</p>
+            <strong>Plataforma Multiusuario con Roles</strong>
+            <p>Sesiones independientes con token Bearer para Administradores, Coordinadores, Docentes y Preceptores.</p>
           </div>
         </div>
         <div class="highlight-item">
           <span class="highlight-dot dot-late"></span>
           <div>
-            <strong>Seguimiento de Tardanzas y Justificaciones</strong>
-            <p>Control de minutos de retraso y bandeja de revisión de certificados pendientes.</p>
+            <strong>Gestión de Alumnos, Docentes, Cursos y Horarios</strong>
+            <p>Alta centralizada de entidades académicas, validación de choques horarios y límite reglamentario de faltas.</p>
           </div>
         </div>
         <div class="highlight-item">
           <span class="highlight-dot dot-primary"></span>
           <div>
-            <strong>Informes Detallados por Alumno</strong>
-            <p>Cálculo automático de condición académica, porcentaje efectivo y desglose por materia.</p>
+            <strong>Panel de Informes por Alumno y Total</strong>
+            <p>Consolidado institucional con filtros, alertas de límite de faltas y exportación CSV individual y total.</p>
           </div>
         </div>
       </div>
 
       <div class="demo-credentials-box">
         <div class="demo-credentials-info">
-          <span class="demo-label">ACCESO RÁPIDO DE DEMOSTRACIÓN</span>
-          <p>Usuario: <code>docente.scm</code> &nbsp;|&nbsp; Clave: <code>admin123</code></p>
+          <span class="demo-label">ACCESO RÁPIDO MULTIUSUARIO (CUENTAS DEMO)</span>
+          <p>
+            Admin: <code>admin.scm</code> / <code>admin123</code> ·
+            Docente: <code>docente.scm</code> / <code>admin123</code> ·
+            Preceptor: <code>preceptor.scm</code> / <code>preceptor123</code>
+          </p>
+          <div class="demo-accounts-grid">
+            <button type="button" class="btn btn-secondary-solid btn-sm" data-demo-user="admin.scm" data-demo-pass="admin123">
+              Usar Admin
+            </button>
+            <button type="button" id="btn-fill-demo" class="btn btn-primary btn-sm" data-demo-user="docente.scm" data-demo-pass="admin123">
+              Usar Docente
+            </button>
+            <button type="button" class="btn btn-amber btn-sm" data-demo-user="preceptor.scm" data-demo-pass="preceptor123">
+              Usar Preceptor
+            </button>
+          </div>
         </div>
-        <button type="button" id="btn-fill-demo" class="btn btn-secondary-solid">
-          Autocompletar Demo
-        </button>
       </div>
     </section>
 
     <section class="auth-form-panel">
       <div class="auth-card">
         <div class="auth-tabs" role="tablist" aria-label="Acceso al sistema">
-          <button
-            type="button"
-            id="tab-login"
-            class="auth-tab active"
-            role="tab"
-            aria-selected="true"
-          >
+          <button type="button" id="tab-login" class="auth-tab active" role="tab" aria-selected="true">
             Iniciar Sesión
           </button>
-          <button
-            type="button"
-            id="tab-register"
-            class="auth-tab"
-            role="tab"
-            aria-selected="false"
-          >
+          <button type="button" id="tab-register" class="auth-tab" role="tab" aria-selected="false">
             Crear Cuenta
           </button>
         </div>
@@ -109,32 +108,18 @@
         <!-- FORMULARIO LOGIN -->
         <form id="login-form" class="auth-form" autocomplete="on">
           <div class="auth-header">
-            <h2>Acceso Docente y Preceptoría</h2>
-            <p>Ingresá tus credenciales institucionales para acceder a la dashboard.</p>
+            <h2>Acceso Institucional Multiusuario</h2>
+            <p>Ingresá tus credenciales para iniciar una sesión autenticada.</p>
           </div>
 
           <div class="form-group">
             <label for="login-username">Nombre de Usuario o Correo</label>
-            <input
-              type="text"
-              id="login-username"
-              name="username"
-              placeholder="Ej. docente.scm"
-              required
-              minlength="2"
-            />
+            <input type="text" id="login-username" name="username" placeholder="Ej. docente.scm" required minlength="2" />
           </div>
 
           <div class="form-group">
             <label for="login-password">Contraseña</label>
-            <input
-              type="password"
-              id="login-password"
-              name="password"
-              placeholder="Ingresá tu contraseña"
-              required
-              minlength="4"
-            />
+            <input type="password" id="login-password" name="password" placeholder="Ingresá tu contraseña" required minlength="4" />
           </div>
 
           <button type="submit" class="btn btn-primary btn-block btn-lg">
@@ -146,66 +131,40 @@
         <form id="register-form" class="auth-form hidden" autocomplete="on">
           <div class="auth-header">
             <h2>Registro de Cuenta Institucional</h2>
-            <p>Creá tu usuario para gestionar asistencias e informes académicos.</p>
+            <p>Creá un nuevo usuario con rol asignado para operar el sistema.</p>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
               <label for="reg-username">Usuario (sin espacios)</label>
-              <input
-                type="text"
-                id="reg-username"
-                name="username"
-                placeholder="Ej. prof.garcia"
-                required
-                minlength="3"
-              />
+              <input type="text" id="reg-username" name="username" placeholder="Ej. prof.garcia" required minlength="3" />
             </div>
 
             <div class="form-group">
-              <label for="reg-rol">Cargo Institucional</label>
+              <label for="reg-rol">Rol Institucional</label>
               <select id="reg-rol" name="rol">
                 <option value="Docente Titular">Docente Titular</option>
                 <option value="Preceptor/a">Preceptor/a</option>
                 <option value="Coordinador de Cátedra">Coordinador de Cátedra</option>
                 <option value="Auxiliar Docente">Auxiliar Docente</option>
+                <option value="Administrador">Administrador</option>
               </select>
             </div>
           </div>
 
           <div class="form-group">
             <label for="reg-fullname">Nombre y Apellido Completo</label>
-            <input
-              type="text"
-              id="reg-fullname"
-              name="nombre_completo"
-              placeholder="Ej. Lic. Mariana García"
-              required
-              minlength="3"
-            />
+            <input type="text" id="reg-fullname" name="nombre_completo" placeholder="Ej. Lic. Mariana García" required minlength="3" />
           </div>
 
           <div class="form-group">
             <label for="reg-email">Correo Electrónico Institucional</label>
-            <input
-              type="email"
-              id="reg-email"
-              name="email"
-              placeholder="mgarcia@instituto-scm.edu.ar"
-              required
-            />
+            <input type="email" id="reg-email" name="email" placeholder="mgarcia@instituto-scm.edu.ar" required />
           </div>
 
           <div class="form-group">
             <label for="reg-password">Contraseña (mínimo 4 caracteres)</label>
-            <input
-              type="password"
-              id="reg-password"
-              name="password"
-              placeholder="Definí una contraseña segura"
-              required
-              minlength="4"
-            />
+            <input type="password" id="reg-password" name="password" placeholder="Definí una contraseña segura" required minlength="4" />
           </div>
 
           <button type="submit" class="btn btn-primary btn-block btn-lg">
@@ -217,21 +176,20 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- APLICACIÓN PRINCIPAL · SIDEBAR INSTITUCIONAL + DASHBOARD              -->
+  <!-- APLICACIÓN PRINCIPAL · SIDEBAR INSTITUCIONAL + WORKSPACE              -->
   <!-- ===================================================================== -->
   <div id="app-shell" class="app-shell hidden">
-    <!-- SIDEBAR INSTITUCIONAL (#0F172A / #1E293B) -->
     <aside class="sidebar">
       <div class="sidebar-brand">
         <div class="brand-mark">A✓</div>
         <div>
           <span class="sidebar-title">SICA Web</span>
-          <span class="sidebar-sub">Control de Asistencia</span>
+          <span class="sidebar-sub">Control de Asistencia v4</span>
         </div>
       </div>
 
       <nav class="sidebar-nav" aria-label="Navegación principal">
-        <span class="nav-section-label">GESTIÓN ACADÉMICA</span>
+        <span class="nav-section-label">OPERACIÓN DIARIA</span>
         <button type="button" class="nav-btn active" data-view="dashboard">
           <span class="nav-indicator"></span>
           <span class="nav-icon">▣</span>
@@ -245,12 +203,19 @@
         <button type="button" class="nav-btn" data-view="informe">
           <span class="nav-indicator"></span>
           <span class="nav-icon">▤</span>
-          <span>Informe por Alumno</span>
+          <span>Panel de Informes</span>
         </button>
+
+        <span class="nav-section-label" style="margin-top: 14px;">ADMINISTRACIÓN</span>
         <button type="button" class="nav-btn" data-view="alumnos">
           <span class="nav-indicator"></span>
           <span class="nav-icon">☷</span>
-          <span>Padrón de Alumnos</span>
+          <span>Gestión Académica</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="usuarios">
+          <span class="nav-indicator"></span>
+          <span class="nav-icon">◉</span>
+          <span>Usuarios y Roles</span>
         </button>
       </nav>
 
@@ -268,9 +233,7 @@
       </div>
     </aside>
 
-    <!-- CONTENIDO PRINCIPAL -->
     <div class="workspace">
-      <!-- ENCABEZADO SUPERIOR + MENSAJE DE BIENVENIDA CON USERNAME DE LOCALSTORAGE -->
       <header class="topbar">
         <div class="welcome-block">
           <span class="welcome-eyebrow" id="current-date-label">CICLO LECTIVO 2026</span>
@@ -278,11 +241,12 @@
             ¡Bienvenido/a, <span id="welcome-username" class="welcome-highlight">docente</span>!
           </h1>
           <p class="welcome-subtext" id="welcome-subtext">
-            Sesión activa guardada localmente · Panel de monitoreo de entradas, salidas e incidencias.
+            Sesión multiusuario activa · Panel de control de asistencia e informes.
           </p>
         </div>
 
         <div class="topbar-actions">
+          <span class="status-pill pill-navy" id="topbar-limit-badge">Límite: 5 faltas</span>
           <div class="live-clock-chip">
             <span class="clock-dot"></span>
             <span id="live-clock" class="mono-text">--:--:--</span>
@@ -297,7 +261,6 @@
       <!-- VISTA 1: DASHBOARD GENERAL                                        -->
       <!-- ================================================================= -->
       <section id="view-dashboard" class="view-section">
-        <!-- KPIs -->
         <div class="kpi-grid">
           <article class="kpi-card kpi-primary">
             <div class="kpi-top">
@@ -328,17 +291,18 @@
 
           <article class="kpi-card kpi-absent">
             <div class="kpi-top">
-              <span class="kpi-label">AUSENCIAS / FALTAS</span>
-              <span class="kpi-tag tag-red">Alerta</span>
+              <span class="kpi-label">AUSENCIAS / LÍMITE</span>
+              <span class="kpi-tag tag-red" id="kpi-limite-tag">Máx 5</span>
             </div>
             <div class="kpi-value mono-text" id="kpi-ausentes">0</div>
-            <p class="kpi-foot"><span id="kpi-injustificadas">0</span> faltas no justificadas</p>
+            <p class="kpi-foot">
+              <span id="kpi-injustificadas">0</span> injustificadas ·
+              <strong id="kpi-limite-superado">0</strong> en límite
+            </p>
           </article>
         </div>
 
-        <!-- TERMINAL RÁPIDA DE MARCACIÓN POR DNI + DESGLOSE POR MATERIA -->
         <div class="dashboard-main-grid">
-          <!-- TERMINAL RÁPIDA -->
           <div class="panel-card">
             <div class="panel-header">
               <div>
@@ -352,63 +316,37 @@
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="quick-dni">DNI del Alumno</label>
-                  <input
-                    type="text"
-                    id="quick-dni"
-                    class="mono-input"
-                    placeholder="Ej. 40123456"
-                    inputmode="numeric"
-                    maxlength="10"
-                    required
-                  />
+                  <input type="text" id="quick-dni" class="mono-input" placeholder="Ej. 40123456" inputmode="numeric" maxlength="10" required />
                   <small id="quick-student-preview" class="student-preview-hint">
                     Ingresá un DNI del padrón (ej. 40123456) o uno nuevo para alta automática.
                   </small>
                 </div>
 
                 <div class="form-group">
-                  <label for="quick-materia">Materia / Cátedra</label>
-                  <select id="quick-materia">
-                    <option value="Programación III">Programación III</option>
-                    <option value="Gestión de Configuración (SCM)">Gestión de Configuración (SCM)</option>
-                    <option value="Bases de Datos II">Bases de Datos II</option>
-                    <option value="Arquitectura de Sistemas">Arquitectura de Sistemas</option>
-                  </select>
+                  <label for="quick-materia">Materia / Curso</label>
+                  <select id="quick-materia" data-materia-select></select>
                 </div>
               </div>
 
               <div class="form-group">
                 <label for="quick-obs">Observación / Nota de Acta (Opcional)</label>
-                <input
-                  type="text"
-                  id="quick-obs"
-                  placeholder="Ej. Ingreso puntual / Demora en subte / Sin aviso"
-                />
+                <input type="text" id="quick-obs" placeholder="Ej. Ingreso puntual / Demora en subte / Sin aviso" />
               </div>
 
               <div class="quick-actions-grid">
-                <button type="button" id="btn-quick-entrada" class="btn btn-primary">
-                  ✓ Registrar Entrada
-                </button>
-                <button type="button" id="btn-quick-salida" class="btn btn-sky">
-                  ⇥ Marcar Salida
-                </button>
-                <button type="button" id="btn-quick-tardanza" class="btn btn-amber">
-                  ⏱ Marcar Tardanza
-                </button>
-                <button type="button" id="btn-quick-ausente" class="btn btn-danger">
-                  ✕ Marcar Ausente
-                </button>
+                <button type="button" id="btn-quick-entrada" class="btn btn-primary">✓ Registrar Entrada</button>
+                <button type="button" id="btn-quick-salida" class="btn btn-sky">⇥ Marcar Salida</button>
+                <button type="button" id="btn-quick-tardanza" class="btn btn-amber">⏱ Marcar Tardanza</button>
+                <button type="button" id="btn-quick-ausente" class="btn btn-danger">✕ Marcar Ausente</button>
               </div>
             </form>
           </div>
 
-          <!-- ASISTENCIA POR MATERIA -->
           <div class="panel-card">
             <div class="panel-header">
               <div>
                 <h2 class="panel-title">Cobertura por Materia</h2>
-                <p class="panel-subtitle">Porcentaje efectivo por asignatura activa</p>
+                <p class="panel-subtitle">Porcentaje efectivo y faltas por asignatura activa</p>
               </div>
               <span class="status-pill pill-navy"><span id="kpi-total-alumnos">0</span> alumnos</span>
             </div>
@@ -416,7 +354,6 @@
           </div>
         </div>
 
-        <!-- JUSTIFICACIONES PENDIENTES DE REVISIÓN (#F59E0B) -->
         <div class="panel-card" id="pending-justifications-card">
           <div class="panel-header">
             <div>
@@ -428,12 +365,11 @@
           <div id="pending-list-container" class="pending-list"></div>
         </div>
 
-        <!-- ÚLTIMOS REGISTROS DE ASISTENCIA -->
         <div class="panel-card">
           <div class="panel-header">
             <div>
               <h2 class="panel-title">Actividad Reciente de Asistencia</h2>
-              <p class="panel-subtitle">Últimas marcaciones registradas en la institución</p>
+              <p class="panel-subtitle">Últimas marcaciones registradas con auditoría de usuario</p>
             </div>
             <button type="button" class="btn btn-outline-navy btn-sm" id="btn-goto-registro">
               Ver Historial Completo →
@@ -453,6 +389,7 @@
                   <th>Salida</th>
                   <th>Estado</th>
                   <th>Justificación</th>
+                  <th>Usuario</th>
                   <th>Acción</th>
                 </tr>
               </thead>
@@ -463,11 +400,10 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- VISTA 2: REGISTRO OPERATIVO POR DNI (PRESENTE / TARDANZA / AUSENTE)-->
+      <!-- VISTA 2: REGISTRO OPERATIVO POR DNI                               -->
       <!-- ================================================================= -->
       <section id="view-registro" class="view-section hidden">
         <div class="two-col-forms">
-          <!-- FORMULARIO ENTRADA / SALIDA -->
           <div class="panel-card">
             <div class="panel-header">
               <div>
@@ -481,60 +417,36 @@
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="pres-dni">DNI del Alumno *</label>
-                  <input
-                    type="text"
-                    id="pres-dni"
-                    class="mono-input"
-                    placeholder="Ej. 40123456"
-                    required
-                  />
+                  <input type="text" id="pres-dni" class="mono-input" placeholder="Ej. 40123456" required />
                 </div>
                 <div class="form-group">
                   <label for="pres-materia">Materia *</label>
-                  <select id="pres-materia">
-                    <option value="Programación III">Programación III</option>
-                    <option value="Gestión de Configuración (SCM)">Gestión de Configuración (SCM)</option>
-                    <option value="Bases de Datos II">Bases de Datos II</option>
-                    <option value="Arquitectura de Sistemas">Arquitectura de Sistemas</option>
-                  </select>
+                  <select id="pres-materia" data-materia-select></select>
                 </div>
               </div>
 
               <div class="form-group">
                 <label for="pres-nombre">Nombre y Apellido (solo si el DNI no está en padrón)</label>
-                <input
-                  type="text"
-                  id="pres-nombre"
-                  placeholder="Opcional: Ej. Tomás Herrera"
-                />
+                <input type="text" id="pres-nombre" placeholder="Opcional: Ej. Tomás Herrera" />
               </div>
 
               <div class="form-group">
                 <label for="pres-obs">Observaciones</label>
-                <input
-                  type="text"
-                  id="pres-obs"
-                  value="Ingreso registrado en término"
-                />
+                <input type="text" id="pres-obs" value="Ingreso registrado en término" />
               </div>
 
               <div class="button-pair">
-                <button type="submit" class="btn btn-primary">
-                  ✓ Registrar Entrada (Presente)
-                </button>
-                <button type="button" id="btn-form-salida" class="btn btn-sky">
-                  ⇥ Marcar Salida por DNI
-                </button>
+                <button type="submit" class="btn btn-primary">✓ Registrar Entrada (Presente)</button>
+                <button type="button" id="btn-form-salida" class="btn btn-sky">⇥ Marcar Salida por DNI</button>
               </div>
             </form>
           </div>
 
-          <!-- FORMULARIO TARDANZA Y AUSENTE -->
           <div class="panel-card">
             <div class="panel-header">
               <div>
                 <h2 class="panel-title">2. Registrar Tardanza o Ausencia</h2>
-                <p class="panel-subtitle">Asentá llegadas tarde o faltas justificadas / injustificadas</p>
+                <p class="panel-subtitle">Control automático de límite de faltas por alumno</p>
               </div>
               <span class="status-pill pill-late">Incidencias</span>
             </div>
@@ -543,19 +455,13 @@
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="inc-dni">DNI del Alumno *</label>
-                  <input
-                    type="text"
-                    id="inc-dni"
-                    class="mono-input"
-                    placeholder="Ej. 41555890"
-                    required
-                  />
+                  <input type="text" id="inc-dni" class="mono-input" placeholder="Ej. 41555890" required />
                 </div>
                 <div class="form-group">
                   <label for="inc-tipo">Tipo de Incidencia *</label>
                   <select id="inc-tipo">
-                    <option value="TARDANZA">Tardanza / Retraso (#F59E0B)</option>
-                    <option value="AUSENTE">Ausente / Falta (#EF4444)</option>
+                    <option value="TARDANZA">Tardanza / Retraso (Media falta)</option>
+                    <option value="AUSENTE">Ausente / Falta completa</option>
                   </select>
                 </div>
               </div>
@@ -563,12 +469,7 @@
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="inc-materia">Materia *</label>
-                  <select id="inc-materia">
-                    <option value="Programación III">Programación III</option>
-                    <option value="Gestión de Configuración (SCM)">Gestión de Configuración (SCM)</option>
-                    <option value="Bases de Datos II">Bases de Datos II</option>
-                    <option value="Arquitectura de Sistemas">Arquitectura de Sistemas</option>
-                  </select>
+                  <select id="inc-materia" data-materia-select></select>
                 </div>
 
                 <div class="form-group" id="group-minutos-retraso">
@@ -594,12 +495,7 @@
 
               <div class="form-group">
                 <label for="inc-obs">Motivo / Detalle de Incidencia</label>
-                <input
-                  type="text"
-                  id="inc-obs"
-                  placeholder="Ej. Demora en transporte / Ausencia sin aviso"
-                  required
-                />
+                <input type="text" id="inc-obs" placeholder="Ej. Demora en transporte / Ausencia sin aviso" required />
               </div>
 
               <button type="submit" id="btn-submit-incidencia" class="btn btn-amber btn-block">
@@ -609,7 +505,6 @@
           </div>
         </div>
 
-        <!-- TABLA FILTRABLE DE TODOS LOS REGISTROS -->
         <div class="panel-card">
           <div class="panel-header">
             <div>
@@ -617,28 +512,15 @@
               <p class="panel-subtitle">Filtrá por DNI, materia o estado de marcación</p>
             </div>
             <div class="filter-bar">
-              <input
-                type="text"
-                id="filter-dni"
-                class="mono-input input-sm"
-                placeholder="Filtrar DNI..."
-              />
+              <input type="text" id="filter-dni" class="mono-input input-sm" placeholder="Filtrar DNI..." />
               <select id="filter-estado" class="input-sm">
                 <option value="">Todos los estados</option>
                 <option value="PRESENTE">Presente</option>
                 <option value="TARDANZA">Tardanza</option>
                 <option value="AUSENTE">Ausente</option>
               </select>
-              <select id="filter-materia" class="input-sm">
-                <option value="">Todas las materias</option>
-                <option value="Programación III">Programación III</option>
-                <option value="Gestión de Configuración (SCM)">Gestión de Configuración (SCM)</option>
-                <option value="Bases de Datos II">Bases de Datos II</option>
-                <option value="Arquitectura de Sistemas">Arquitectura de Sistemas</option>
-              </select>
-              <button type="button" id="btn-apply-filters" class="btn btn-primary btn-sm">
-                Filtrar
-              </button>
+              <select id="filter-materia" class="input-sm" data-materia-filter></select>
+              <button type="button" id="btn-apply-filters" class="btn btn-primary btn-sm">Filtrar</button>
             </div>
           </div>
 
@@ -655,7 +537,7 @@
                   <th>Salida</th>
                   <th>Estado</th>
                   <th>Justificación</th>
-                  <th>Observaciones</th>
+                  <th>Registró</th>
                   <th>Acciones</th>
                 </tr>
               </thead>
@@ -666,194 +548,98 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- VISTA 3: INFORME DE ASISTENCIA POR ALUMNO                         -->
+      <!-- VISTA 3: PANEL DE INFORMES (TOTAL INSTITUCIONAL Y POR ALUMNO)     -->
       <!-- ================================================================= -->
       <section id="view-informe" class="view-section hidden">
-        <div class="panel-card">
-          <div class="panel-header">
-            <div>
-              <h2 class="panel-title">Emitir Informe de Asistencia por Alumno</h2>
-              <p class="panel-subtitle">Consultá métricas individuales, regularidad, tardanzas y ausencias por DNI</p>
-            </div>
-          </div>
-
-          <form id="form-search-informe" class="report-search-bar">
-            <input
-              type="text"
-              id="report-dni-input"
-              class="mono-input"
-              placeholder="Ingresá el DNI del alumno (ej. 40123456)"
-              required
-            />
-            <button type="submit" class="btn btn-primary">
-              Consultar Informe por DNI
-            </button>
-            <button type="button" id="btn-export-report-csv" class="btn btn-outline-navy hidden">
-              ⬇ Exportar CSV del Alumno
-            </button>
-          </form>
-
-          <div class="quick-chips-wrapper">
-            <span class="chips-label">Selección rápida del padrón:</span>
-            <div id="student-quick-chips" class="chips-list"></div>
-          </div>
+        <div class="subtab-bar" role="tablist">
+          <button type="button" class="subtab-btn active" data-report-tab="total">
+            ▤ Informe Total Institucional
+          </button>
+          <button type="button" class="subtab-btn" data-report-tab="alumno">
+            👤 Informe Detallado por Alumno
+          </button>
         </div>
 
-        <!-- CONTENEDOR RESULTADO DEL INFORME -->
-        <div id="report-result-container" class="report-result hidden">
-          <div class="panel-card report-student-banner">
-            <div class="student-banner-main">
-              <div class="student-initials" id="rep-initials">VG</div>
+        <!-- SUBVISTA 3A: INFORME TOTAL -->
+        <div id="subview-report-total" class="subview-panel">
+          <div class="panel-card">
+            <div class="panel-header">
               <div>
-                <div class="student-title-row">
-                  <h2 id="rep-nombre">Nombre del Alumno</h2>
-                  <span id="rep-condicion-badge" class="status-pill pill-present">REGULAR</span>
-                </div>
-                <p class="student-meta-row">
-                  <span>DNI: <strong class="mono-text" id="rep-dni">-</strong></span>
-                  <span>•</span>
-                  <span>Legajo: <strong class="mono-text" id="rep-legajo">-</strong></span>
-                  <span>•</span>
-                  <span>Curso: <strong id="rep-curso">-</strong></span>
-                  <span>•</span>
-                  <span id="rep-email">-</span>
-                </p>
+                <h2 class="panel-title">Panel de Informe Total de Asistencia</h2>
+                <p class="panel-subtitle">Resumen consolidado de todos los alumnos, cursos, materias y límite de faltas</p>
               </div>
+              <button type="button" id="btn-export-total-csv" class="btn btn-outline-navy btn-sm">
+                ⬇ Exportar CSV Total
+              </button>
             </div>
 
-            <div class="student-percentage-box">
-              <span class="pct-caption">ASISTENCIA EFECTIVA</span>
-              <strong class="pct-big mono-text" id="rep-pct">0%</strong>
-              <small>Presente 100% · Tardanza 50%</small>
-            </div>
+            <form id="form-filter-total" class="filter-bar">
+              <select id="tot-filter-curso" class="input-sm">
+                <option value="">Todos los cursos</option>
+              </select>
+              <select id="tot-filter-materia" class="input-sm" data-materia-filter></select>
+              <select id="tot-filter-condicion" class="input-sm">
+                <option value="">Todas las condiciones</option>
+                <option value="REGULAR">REGULAR</option>
+                <option value="EN RIESGO">EN RIESGO</option>
+                <option value="LIBRE">LIBRE</option>
+                <option value="SIN REGISTROS">SIN REGISTROS</option>
+              </select>
+              <input type="date" id="tot-filter-desde" class="input-sm" title="Fecha desde" />
+              <input type="date" id="tot-filter-hasta" class="input-sm" title="Fecha hasta" />
+              <button type="submit" class="btn btn-primary btn-sm">Aplicar Filtros</button>
+              <button type="button" id="btn-reset-total-filters" class="btn btn-outline-navy btn-sm">Limpiar</button>
+            </form>
           </div>
 
-          <div class="kpi-grid">
+          <div class="kpi-grid-5">
             <article class="kpi-card kpi-primary">
-              <span class="kpi-label">CLASES COMPUTADAS</span>
-              <div class="kpi-value mono-text" id="rep-total">0</div>
-              <p class="kpi-foot"><span id="rep-salidas">0</span> salidas registradas</p>
+              <span class="kpi-label">TASA GLOBAL</span>
+              <div class="kpi-value mono-text" id="tot-tasa">0%</div>
+              <p class="kpi-foot"><span id="tot-registros">0</span> registros</p>
             </article>
             <article class="kpi-card kpi-present">
-              <span class="kpi-label">PRESENTES</span>
-              <div class="kpi-value mono-text" id="rep-presentes">0</div>
-              <p class="kpi-foot">Asistencias puntuales</p>
+              <span class="kpi-label">REGULARES</span>
+              <div class="kpi-value mono-text" id="tot-regulares">0</div>
+              <p class="kpi-foot">En condición regular</p>
             </article>
             <article class="kpi-card kpi-late">
-              <span class="kpi-label">TARDANZAS</span>
-              <div class="kpi-value mono-text" id="rep-tardanzas">0</div>
-              <p class="kpi-foot"><span id="rep-pendientes">0</span> justif. pendientes</p>
+              <span class="kpi-label">EN RIESGO</span>
+              <div class="kpi-value mono-text" id="tot-riesgo">0</div>
+              <p class="kpi-foot">Próximos al límite</p>
             </article>
             <article class="kpi-card kpi-absent">
-              <span class="kpi-label">AUSENCIAS</span>
-              <div class="kpi-value mono-text" id="rep-ausentes">0</div>
-              <p class="kpi-foot"><span id="rep-injustificadas">0</span> faltas injustificadas</p>
+              <span class="kpi-label">LIBRES</span>
+              <div class="kpi-value mono-text" id="tot-libres">0</div>
+              <p class="kpi-foot">Condición libre</p>
+            </article>
+            <article class="kpi-card kpi-absent">
+              <span class="kpi-label">LÍMITE SUPERADO</span>
+              <div class="kpi-value mono-text" id="tot-superaron">0</div>
+              <p class="kpi-foot">Límite: <strong id="tot-limite-val">5</strong> faltas</p>
             </article>
           </div>
 
           <div class="dashboard-main-grid">
             <div class="panel-card">
               <div class="panel-header">
-                <h3 class="panel-title">Rendimiento por Materia del Alumno</h3>
+                <h3 class="panel-title">Resumen por Curso / Comisión</h3>
               </div>
-              <div id="rep-materias-list" class="materia-list"></div>
+              <div id="tot-cursos-list" class="materia-list"></div>
             </div>
-
             <div class="panel-card">
               <div class="panel-header">
-                <h3 class="panel-title">Criterio Reglamentario Aplicado</h3>
+                <h3 class="panel-title">Resumen por Materia</h3>
               </div>
-              <ul class="rules-list">
-                <li><span class="status-pill pill-present">REGULAR (&ge; 75%)</span> Habilitado/a para instancias de promoción o examen regular.</li>
-                <li><span class="status-pill pill-late">EN RIESGO (60% - 74.9%)</span> Requiere seguimiento de preceptoría y justificación documental.</li>
-                <li><span class="status-pill pill-absent">LIBRE (&lt; 60%)</span> Superó el límite reglamentario de inasistencias acumuladas.</li>
-              </ul>
+              <div id="tot-materias-list" class="materia-list"></div>
             </div>
-          </div>
-
-          <div class="panel-card">
-            <div class="panel-header">
-              <h3 class="panel-title">Historial Cronológico del Alumno</h3>
-            </div>
-            <div class="table-wrapper">
-              <table class="attendance-table">
-                <thead>
-                  <tr>
-                    <th>Fecha</th>
-                    <th>Materia</th>
-                    <th>Entrada</th>
-                    <th>Salida</th>
-                    <th>Estado</th>
-                    <th>Retraso</th>
-                    <th>Justificación</th>
-                    <th>Observaciones</th>
-                  </tr>
-                </thead>
-                <tbody id="rep-historial-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================= -->
-      <!-- VISTA 4: PADRÓN DE ALUMNOS                                        -->
-      <!-- ================================================================= -->
-      <section id="view-alumnos" class="view-section hidden">
-        <div class="two-col-forms alumnos-layout">
-          <div class="panel-card">
-            <div class="panel-header">
-              <div>
-                <h2 class="panel-title">Alta / Actualización de Alumno</h2>
-                <p class="panel-subtitle">Asociá nombre, legajo y comisión a un DNI</p>
-              </div>
-            </div>
-
-            <form id="form-nuevo-alumno" class="stacked-form">
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label for="alu-dni">DNI *</label>
-                  <input type="text" id="alu-dni" class="mono-input" placeholder="Ej. 45123789" required />
-                </div>
-                <div class="form-group">
-                  <label for="alu-legajo">Legajo (Opcional)</label>
-                  <input type="text" id="alu-legajo" class="mono-input" placeholder="Auto: LEG-2026-XXXX" />
-                </div>
-              </div>
-
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label for="alu-nombre">Nombre *</label>
-                  <input type="text" id="alu-nombre" placeholder="Ej. Julián" required />
-                </div>
-                <div class="form-group">
-                  <label for="alu-apellido">Apellido *</label>
-                  <input type="text" id="alu-apellido" placeholder="Ej. Álvarez" required />
-                </div>
-              </div>
-
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label for="alu-curso">Curso / Comisión</label>
-                  <input type="text" id="alu-curso" value="3° Año - Comisión A" required />
-                </div>
-                <div class="form-group">
-                  <label for="alu-email">Correo Institucional</label>
-                  <input type="email" id="alu-email" placeholder="jalvarez@alu.scm.edu.ar" />
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-block">
-                Guardar Alumno en Padrón
-              </button>
-            </form>
           </div>
 
           <div class="panel-card">
             <div class="panel-header">
               <div>
-                <h2 class="panel-title">Alumnos Registrados</h2>
-                <p class="panel-subtitle">Seleccioná cualquier alumno para emitir su informe de asistencia</p>
+                <h3 class="panel-title">Consolidado Comparativo por Alumno</h3>
+                <p class="panel-subtitle">Faltas acumuladas respecto al límite reglamentario y condición académica</p>
               </div>
             </div>
             <div class="table-wrapper">
@@ -862,14 +648,533 @@
                   <tr>
                     <th>DNI</th>
                     <th>Alumno</th>
-                    <th>Legajo</th>
                     <th>Curso</th>
+                    <th>Reg.</th>
+                    <th>Pres.</th>
+                    <th>Tard.</th>
+                    <th>Aus.</th>
+                    <th>Faltas / Límite</th>
+                    <th>% Asist.</th>
+                    <th>Condición</th>
+                    <th>Detalle</th>
+                  </tr>
+                </thead>
+                <tbody id="tot-alumnos-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBVISTA 3B: INFORME POR ALUMNO -->
+        <div id="subview-report-alumno" class="subview-panel hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Emitir Informe de Asistencia por Alumno</h2>
+                <p class="panel-subtitle">Consultá métricas individuales, faltas acumuladas, regularidad e historial por DNI</p>
+              </div>
+            </div>
+
+            <form id="form-search-informe" class="report-search-bar">
+              <input type="text" id="report-dni-input" class="mono-input" placeholder="Ingresá el DNI del alumno (ej. 40123456)" required />
+              <button type="submit" class="btn btn-primary">Consultar Informe por DNI</button>
+              <button type="button" id="btn-export-report-csv" class="btn btn-outline-navy hidden">
+                ⬇ Exportar CSV del Alumno
+              </button>
+            </form>
+
+            <div class="quick-chips-wrapper">
+              <span class="chips-label">Selección rápida del padrón:</span>
+              <div id="student-quick-chips" class="chips-list"></div>
+            </div>
+          </div>
+
+          <div id="report-result-container" class="report-result hidden">
+            <div class="panel-card report-student-banner">
+              <div class="student-banner-main">
+                <div class="student-initials" id="rep-initials">VG</div>
+                <div>
+                  <div class="student-title-row">
+                    <h2 id="rep-nombre">Nombre del Alumno</h2>
+                    <span id="rep-condicion-badge" class="status-pill pill-present">REGULAR</span>
+                  </div>
+                  <p class="student-meta-row">
+                    <span>DNI: <strong class="mono-text" id="rep-dni">-</strong></span>
+                    <span>•</span>
+                    <span>Legajo: <strong class="mono-text" id="rep-legajo">-</strong></span>
+                    <span>•</span>
+                    <span>Curso: <strong id="rep-curso">-</strong></span>
+                    <span>•</span>
+                    <span id="rep-email">-</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="student-percentage-box">
+                <span class="pct-caption">ASISTENCIA EFECTIVA</span>
+                <strong class="pct-big mono-text" id="rep-pct">0%</strong>
+                <small id="rep-faltas-summary">Faltas: 0 / 5</small>
+              </div>
+            </div>
+
+            <div id="rep-limit-banner" class="limit-alert-banner limit-alert-ok">
+              <span id="rep-limit-text">Faltas dentro del límite reglamentario.</span>
+              <span class="mono-text" id="rep-limit-ratio">0 / 5 faltas</span>
+            </div>
+
+            <div class="kpi-grid">
+              <article class="kpi-card kpi-primary">
+                <span class="kpi-label">CLASES COMPUTADAS</span>
+                <div class="kpi-value mono-text" id="rep-total">0</div>
+                <p class="kpi-foot"><span id="rep-salidas">0</span> salidas registradas</p>
+              </article>
+              <article class="kpi-card kpi-present">
+                <span class="kpi-label">PRESENTES</span>
+                <div class="kpi-value mono-text" id="rep-presentes">0</div>
+                <p class="kpi-foot">Asistencias puntuales</p>
+              </article>
+              <article class="kpi-card kpi-late">
+                <span class="kpi-label">TARDANZAS</span>
+                <div class="kpi-value mono-text" id="rep-tardanzas">0</div>
+                <p class="kpi-foot"><span id="rep-pendientes">0</span> justif. pendientes</p>
+              </article>
+              <article class="kpi-card kpi-absent">
+                <span class="kpi-label">FALTAS ACUMULADAS</span>
+                <div class="kpi-value mono-text" id="rep-ausentes">0</div>
+                <p class="kpi-foot"><span id="rep-injustificadas">0</span> injust. · Restan <strong id="rep-restantes">5</strong></p>
+              </article>
+            </div>
+
+            <div class="dashboard-main-grid">
+              <div class="panel-card">
+                <div class="panel-header">
+                  <h3 class="panel-title">Rendimiento por Materia del Alumno</h3>
+                </div>
+                <div id="rep-materias-list" class="materia-list"></div>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-header">
+                  <h3 class="panel-title">Criterio Reglamentario y Límite de Faltas</h3>
+                </div>
+                <ul class="rules-list">
+                  <li><span class="status-pill pill-present">REGULAR (&ge; 75%)</span> Dentro del límite de faltas permitido.</li>
+                  <li><span class="status-pill pill-late">EN RIESGO (60% - 74.9% o &ge; 80% del límite)</span> Requiere seguimiento de preceptoría.</li>
+                  <li><span class="status-pill pill-absent">LIBRE (&lt; 60% o límite de faltas alcanzado)</span> Perdió regularidad por inasistencias.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3 class="panel-title">Historial Cronológico del Alumno</h3>
+              </div>
+              <div class="table-wrapper">
+                <table class="attendance-table">
+                  <thead>
+                    <tr>
+                      <th>Fecha</th>
+                      <th>Materia</th>
+                      <th>Entrada</th>
+                      <th>Salida</th>
+                      <th>Estado</th>
+                      <th>Retraso</th>
+                      <th>Justificación</th>
+                      <th>Observaciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rep-historial-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VISTA 4: GESTIÓN ACADÉMICA (ALUMNOS, DOCENTES, CURSOS, HORARIOS)  -->
+      <!-- ================================================================= -->
+      <section id="view-alumnos" class="view-section hidden">
+        <div class="subtab-bar" role="tablist">
+          <button type="button" class="subtab-btn active" data-acad-tab="alumnos">Alumnos</button>
+          <button type="button" class="subtab-btn" data-acad-tab="docentes">Docentes</button>
+          <button type="button" class="subtab-btn" data-acad-tab="cursos">Cursos y Límite de Faltas</button>
+          <button type="button" class="subtab-btn" data-acad-tab="horarios">Horarios</button>
+        </div>
+
+        <!-- TAB 4A: ALUMNOS -->
+        <div id="subview-acad-alumnos" class="subview-panel">
+          <div class="two-col-forms alumnos-layout">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Alta / Actualización de Alumno</h2>
+                  <p class="panel-subtitle">Asociá nombre, legajo y comisión a un DNI</p>
+                </div>
+              </div>
+
+              <form id="form-nuevo-alumno" class="stacked-form">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="alu-dni">DNI *</label>
+                    <input type="text" id="alu-dni" class="mono-input" placeholder="Ej. 45123789" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="alu-legajo">Legajo (Opcional)</label>
+                    <input type="text" id="alu-legajo" class="mono-input" placeholder="Auto: LEG-2026-XXXX" />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="alu-nombre">Nombre *</label>
+                    <input type="text" id="alu-nombre" placeholder="Ej. Julián" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="alu-apellido">Apellido *</label>
+                    <input type="text" id="alu-apellido" placeholder="Ej. Álvarez" required />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="alu-curso">Curso / Comisión</label>
+                    <input type="text" id="alu-curso" value="3° Año - Comisión A" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="alu-email">Correo Institucional</label>
+                    <input type="email" id="alu-email" placeholder="jalvarez@alu.scm.edu.ar" />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Guardar Alumno en Padrón</button>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Alumnos Registrados</h2>
+                  <p class="panel-subtitle">Seleccioná cualquier alumno para marcar presente o emitir informe</p>
+                </div>
+              </div>
+              <div class="table-wrapper">
+                <table class="attendance-table">
+                  <thead>
+                    <tr>
+                      <th>DNI</th>
+                      <th>Alumno</th>
+                      <th>Legajo</th>
+                      <th>Curso</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="alumnos-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4B: DOCENTES -->
+        <div id="subview-acad-docentes" class="subview-panel hidden">
+          <div class="two-col-forms alumnos-layout">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Alta / Actualización de Docente</h2>
+                  <p class="panel-subtitle">Cargá docentes para asignarlos a cursos y horarios</p>
+                </div>
+              </div>
+
+              <form id="form-nuevo-docente" class="stacked-form">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="doc-dni">DNI *</label>
+                    <input type="text" id="doc-dni" class="mono-input" placeholder="Ej. 32456789" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="doc-legajo">Legajo (Opcional)</label>
+                    <input type="text" id="doc-legajo" class="mono-input" placeholder="Auto: DOC-2026-XXXX" />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="doc-nombre">Nombre *</label>
+                    <input type="text" id="doc-nombre" placeholder="Ej. Laura" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="doc-apellido">Apellido *</label>
+                    <input type="text" id="doc-apellido" placeholder="Ej. Benítez" required />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="doc-especialidad">Especialidad *</label>
+                    <input type="text" id="doc-especialidad" value="Ingeniería de Software" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="doc-email">Correo Institucional</label>
+                    <input type="email" id="doc-email" placeholder="lbenitez@instituto-scm.edu.ar" />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Guardar Docente</button>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Padrón de Docentes</h2>
+                  <p class="panel-subtitle">Profesores habilitados para dictar cursos</p>
+                </div>
+              </div>
+              <div class="table-wrapper">
+                <table class="attendance-table">
+                  <thead>
+                    <tr>
+                      <th>DNI</th>
+                      <th>Docente</th>
+                      <th>Legajo</th>
+                      <th>Especialidad</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="docentes-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4C: CURSOS Y LÍMITE DE FALTAS -->
+        <div id="subview-acad-cursos" class="subview-panel hidden">
+          <div class="two-col-forms">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Alta de Curso / Materia</h2>
+                  <p class="panel-subtitle">Definí código, comisión, docente y límite de faltas propio</p>
+                </div>
+              </div>
+
+              <form id="form-nuevo-curso" class="stacked-form">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="cur-codigo">Código *</label>
+                    <input type="text" id="cur-codigo" class="mono-input" placeholder="Ej. ING-4A" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="cur-nombre">Nombre de Materia *</label>
+                    <input type="text" id="cur-nombre" placeholder="Ej. Ingeniería de Software" required />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="cur-comision">Comisión / Curso *</label>
+                    <input type="text" id="cur-comision" value="3° Año - Comisión A" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="cur-docente">Docente Titular</label>
+                    <select id="cur-docente"></select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="cur-limite">Límite de Faltas *</label>
+                    <input type="number" id="cur-limite" step="0.5" min="1" max="100" value="5" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="cur-cupo">Cupo Máximo</label>
+                    <input type="number" id="cur-cupo" min="1" max="500" value="40" required />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Crear Curso</button>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Configuración Global de Límite de Faltas</h2>
+                  <p class="panel-subtitle">Reglamento institucional aplicado al cálculo de regularidad</p>
+                </div>
+                <span class="status-pill pill-absent">Reglamento</span>
+              </div>
+
+              <form id="form-config-faltas" class="stacked-form">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="cfg-limite">Límite Máximo de Faltas *</label>
+                    <input type="number" id="cfg-limite" step="0.5" min="1" max="100" value="5" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfg-tardanza">Equivalencia de Tardanza</label>
+                    <input type="number" id="cfg-tardanza" step="0.25" min="0" max="1" value="0.5" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="cfg-umbral">Umbral de Alerta "En Riesgo" (% del límite)</label>
+                  <input type="number" id="cfg-umbral" step="5" min="50" max="100" value="80" required />
+                </div>
+
+                <label class="inline-checkbox">
+                  <input type="checkbox" id="cfg-sync-cursos" />
+                  <span>Aplicar este nuevo límite también a todos los cursos ya creados</span>
+                </label>
+
+                <button type="submit" class="btn btn-danger btn-block">Guardar Límite de Faltas</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Cursos y Materias Activos</h2>
+                <p class="panel-subtitle">Cada curso tiene su docente titular, horarios y límite máximo de faltas</p>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="attendance-table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Materia</th>
+                    <th>Comisión</th>
+                    <th>Docente</th>
+                    <th>Límite Faltas</th>
+                    <th>Cupo</th>
+                    <th>Horarios</th>
                     <th>Acciones</th>
                   </tr>
                 </thead>
-                <tbody id="alumnos-tbody"></tbody>
+                <tbody id="cursos-tbody"></tbody>
               </table>
             </div>
+          </div>
+        </div>
+
+        <!-- TAB 4D: HORARIOS -->
+        <div id="subview-acad-horarios" class="subview-panel hidden">
+          <div class="two-col-forms alumnos-layout">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Cargar Horario de Cursada</h2>
+                  <p class="panel-subtitle">Valida automáticamente choques de aula y docente</p>
+                </div>
+              </div>
+
+              <form id="form-nuevo-horario" class="stacked-form">
+                <div class="form-group">
+                  <label for="hor-curso">Curso / Materia *</label>
+                  <select id="hor-curso" required></select>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="hor-docente">Docente (Opcional: hereda del curso)</label>
+                    <select id="hor-docente"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="hor-dia">Día de la Semana *</label>
+                    <select id="hor-dia" required>
+                      <option value="Lunes">Lunes</option>
+                      <option value="Martes">Martes</option>
+                      <option value="Miércoles">Miércoles</option>
+                      <option value="Jueves">Jueves</option>
+                      <option value="Viernes">Viernes</option>
+                      <option value="Sábado">Sábado</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="hor-inicio">Hora Inicio *</label>
+                    <input type="time" id="hor-inicio" value="18:00" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="hor-fin">Hora Fin *</label>
+                    <input type="time" id="hor-fin" value="21:30" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="hor-aula">Aula / Laboratorio *</label>
+                  <input type="text" id="hor-aula" placeholder="Ej. Laboratorio 3" required />
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Guardar Horario</button>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Grilla de Horarios Semanales</h2>
+                  <p class="panel-subtitle">Distribución por día, franja horaria, aula y docente</p>
+                </div>
+              </div>
+              <div class="table-wrapper">
+                <table class="attendance-table">
+                  <thead>
+                    <tr>
+                      <th>Día</th>
+                      <th>Horario</th>
+                      <th>Curso</th>
+                      <th>Docente</th>
+                      <th>Aula</th>
+                      <th>Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="horarios-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VISTA 5: GESTIÓN MULTIUSUARIO (USUARIOS Y ROLES)                  -->
+      <!-- ================================================================= -->
+      <section id="view-usuarios" class="view-section hidden">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Administración Multiusuario y Roles</h2>
+              <p class="panel-subtitle">
+                Cuentas registradas, sesiones activas simultáneas y control de permisos (Administradores y Coordinadores pueden editar roles/estados).
+              </p>
+            </div>
+            <span class="status-pill pill-blue" id="users-count-pill">0 usuarios</span>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="attendance-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Usuario</th>
+                  <th>Nombre Completo</th>
+                  <th>Correo</th>
+                  <th>Rol</th>
+                  <th>Sesiones Activas</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="usuarios-tbody"></tbody>
+            </table>
           </div>
         </div>
       </section>

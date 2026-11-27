@@ -1,6 +1,8 @@
-"""Endpoints HTTP del Vertical Slice de Tardanzas, Ausencias y Justificaciones."""
+"""Endpoints HTTP del Vertical Slice de Tardanzas y Ausencias."""
 
-from fastapi import APIRouter, status
+from typing import Optional
+
+from fastapi import APIRouter, Depends, status
 
 from backend.features.tardanzas_ausencias import service
 from backend.features.tardanzas_ausencias.schemas import (
@@ -9,6 +11,7 @@ from backend.features.tardanzas_ausencias.schemas import (
     RegistrarTardanzaRequest,
     RevisarJustificacionRequest,
 )
+from backend.shared.security import get_optional_current_user
 
 router = APIRouter(prefix="/api/asistencias", tags=["Tardanzas y Ausencias"])
 
@@ -18,9 +21,15 @@ router = APIRouter(prefix="/api/asistencias", tags=["Tardanzas y Ausencias"])
     response_model=IncidenciaOperacionResponse,
     status_code=status.HTTP_201_CREATED,
 )
-def registrar_tardanza_endpoint(payload: RegistrarTardanzaRequest) -> IncidenciaOperacionResponse:
-    """Registra una tardanza por DNI con minutos de retraso y estado de justificación."""
-    return service.registrar_tardanza(payload)
+def registrar_tardanza_endpoint(
+    payload: RegistrarTardanzaRequest,
+    current_user: Optional[dict] = Depends(get_optional_current_user),
+) -> IncidenciaOperacionResponse:
+    """Registra una tardanza por DNI con control del límite de faltas."""
+    return service.registrar_tardanza(
+        payload=payload,
+        current_user=current_user,
+    )
 
 
 @router.post(
@@ -28,9 +37,15 @@ def registrar_tardanza_endpoint(payload: RegistrarTardanzaRequest) -> Incidencia
     response_model=IncidenciaOperacionResponse,
     status_code=status.HTTP_201_CREATED,
 )
-def registrar_ausente_endpoint(payload: RegistrarAusenteRequest) -> IncidenciaOperacionResponse:
-    """Registra una inasistencia/falta por DNI (injustificada, pendiente o justificada)."""
-    return service.registrar_ausente(payload)
+def registrar_ausente_endpoint(
+    payload: RegistrarAusenteRequest,
+    current_user: Optional[dict] = Depends(get_optional_current_user),
+) -> IncidenciaOperacionResponse:
+    """Registra una inasistencia por DNI con control del límite de faltas."""
+    return service.registrar_ausente(
+        payload=payload,
+        current_user=current_user,
+    )
 
 
 @router.patch(
@@ -40,7 +55,7 @@ def registrar_ausente_endpoint(payload: RegistrarAusenteRequest) -> IncidenciaOp
 def revisar_justificacion_endpoint(
     asistencia_id: int,
     payload: RevisarJustificacionRequest,
+    _current_user: Optional[dict] = Depends(get_optional_current_user),
 ) -> IncidenciaOperacionResponse:
-    """Actualiza el estado de revisión de una justificación (PENDIENTE / JUSTIFICADA / INJUSTIFICADA)."""
+    """Actualiza el estado de revisión de una justificación."""
     return service.actualizar_estado_justificacion(asistencia_id, payload)
-

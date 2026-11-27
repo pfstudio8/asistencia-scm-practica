@@ -1299,6 +1299,110 @@ select:focus {
 }
 
 /* ==========================================================================
+   SUB-TABS, CONTROLES MULTIUSUARIO Y ALERTAS DE LÍMITE DE FALTAS
+   ========================================================================== */
+.subtab-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  background-color: var(--white);
+  border: 2px solid var(--border-clean);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+}
+
+.subtab-btn {
+  padding: 10px 18px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: var(--blue-soft-cell);
+  color: var(--navy-900);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.subtab-btn:hover {
+  border-color: var(--blue-primary);
+}
+
+.subtab-btn.active {
+  background-color: var(--blue-primary);
+  color: var(--white);
+}
+
+.subview-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.demo-accounts-grid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.limit-alert-banner {
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-weight: 700;
+  border: 2px solid var(--navy-900);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.limit-alert-ok {
+  background-color: #D1FAE5;
+  color: var(--navy-900);
+  border-color: var(--green-success-dark);
+}
+
+.limit-alert-warn {
+  background-color: #FEF3C7;
+  color: var(--navy-900);
+  border-color: var(--amber-late-hover);
+}
+
+.limit-alert-danger {
+  background-color: var(--red-absent);
+  color: var(--white);
+  border-color: var(--navy-900);
+}
+
+.inline-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin: 4px 0 14px;
+}
+
+.inline-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.kpi-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 1200px) {
+  .kpi-grid-5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================================================
    RESPONSIVE DESIGN
    ========================================================================== */
 @media (max-width: 1120px) {
